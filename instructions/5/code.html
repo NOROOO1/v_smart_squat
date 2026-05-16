@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SquatAnalyse - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0e19",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-secondary": "#233144",
+                        "on-primary-fixed-variant": "#004880",
+                        "tertiary-fixed-dim": "#ffb86f",
+                        "secondary": "#b9c7e0",
+                        "on-secondary-fixed": "#0e1c2e",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#001c38",
+                        "primary-fixed-dim": "#a1c9ff",
+                        "on-tertiary-fixed-variant": "#693c00",
+                        "on-primary-container": "#002b4f",
+                        "surface-container": "#1b1f2b",
+                        "background": "#0B0F1A",
+                        "on-tertiary": "#492900",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d2e4ff",
+                        "on-background": "#dfe2f2",
+                        "tertiary-container": "#cf7e11",
+                        "outline-variant": "#414751",
+                        "surface-dim": "#0f131e",
+                        "surface-tint": "#a1c9ff",
+                        "secondary-container": "#3c4a5e",
+                        "inverse-surface": "#dfe2f2",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-secondary-container": "#abb9d1",
+                        "tertiary-fixed": "#ffdcbd",
+                        "primary": "#a1c9ff",
+                        "surface-variant": "#313441",
+                        "outline": "#8b919d",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#dfe2f2",
+                        "surface-bright": "#353945",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "inverse-primary": "#0060a8",
+                        "surface-container-low": "#171b27",
+                        "on-primary": "#00325a",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "surface-container-highest": "#313441",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffb86f",
+                        "on-tertiary-container": "#402300",
+                        "on-surface-variant": "#c0c7d3",
+                        "primary-container": "#4494e7",
+                        "surface-container-high": "#262a36",
+                        "surface": "#0f131e",
+                        "inverse-on-surface": "#2c303c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Lexend"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    "animation": {
+                        "pulse-fast": "pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-lexend { font-family: 'Lexend', sans-serif; }
+        body { min-height: max(884px, 100dvh); }
+        .tab-active { color: #378ADD !important; }
+        .tab-active .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar Optimized -->
+<header class="fixed top-0 w-full h-16 bg-[#171b27]/80 backdrop-blur-md z-50 flex items-center justify-between px-5 border-b border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-surface-variant to-surface-container-high flex items-center justify-center p-[2px] border border-outline-variant/30">
+<div class="w-full h-full rounded-full overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Dark silhouette of a muscular athlete against a deep blue atmospheric background with soft rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYQxO9gMHoTqFc-B-O3YxiVxP_FUuBuONgo-Wqyz_fdEPRh-wOsMFaueEK29TTEJduO5LxZlapM2BwMJc86bn4jvYxTM5ZpgBNjg2VZLZiIHXdRW6KyhdfHdRs2QLpWFkuTDmn1Ae-6DPw4ZF-6QJwPlOL3tqMAH4I05N3SW-TxaIR_nTUjrHNS1KNnXp2CFEojS9sJduktN1t1N8hoCQN-cTnZXQAaGLyu-E7yOFIMeLApQ3WZKX3ddtlY1LLkeUTRls_K1rIC_s"/>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-extrabold text-primary tracking-[0.2em] uppercase leading-none mb-0.5">Athlete</span>
+<h1 class="text-on-surface font-lexend font-bold text-[15px] leading-none">Nored-dine</h1>
+</div>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
+<span class="font-lexend text-[14px] font-black tracking-[-0.02em] text-[#378ADD] leading-none uppercase">Athletic</span>
+<span class="font-lexend text-[10px] font-bold tracking-[0.4em] text-white/40 leading-none uppercase -mt-0.5 ml-1">Precision</span>
+</div>
+<div class="flex items-center">
+<button class="text-slate-400 hover:text-white transition-colors p-2 rounded-xl active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 space-y-8">
+<!-- Quick Metrics Grid -->
+<section class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center justify-center space-y-1">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">TET%</span>
+<span class="text-2xl font-lexend font-extrabold text-[#4ade80]" style="color: #1D9E75;">11%</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center justify-center space-y-1 border-t-2 border-[#378ADD]">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">1RM</span>
+<span class="text-2xl font-lexend font-extrabold text-[#a1c9ff]">103kg</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center justify-center space-y-1">
+<span class="text-[10px] font-bold text-on-surface-variant tracking-widest uppercase">MCV</span>
+<span class="text-2xl font-lexend font-extrabold text-[#c084fc]">0.82</span>
+<span class="text-[8px] text-on-surface-variant">M/S</span>
+</div>
+</section>
+<!-- Bento Grid Charts -->
+<section class="space-y-4">
+<!-- Card 1: Learning Curve -->
+<div class="bg-surface-container-high rounded-xl p-5 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h2 class="text-on-surface font-lexend font-bold text-sm tracking-tight">TET% - COURBE D'APPRENTISSAGE</h2>
+<p class="text-on-surface-variant text-[10px] mt-1 uppercase tracking-widest">Efficiency optimization</p>
+</div>
+<span class="material-symbols-outlined text-[#4ade80]" style="color: #1D9E75; font-variation-settings: 'FILL' 1;">trending_down</span>
+</div>
+<div class="h-44 w-full relative mt-4 flex">
+<div class="flex flex-col justify-between text-[8px] font-bold text-white/40 h-[144px] pr-2 text-right w-8">
+<span>100%</span>
+<span>75%</span>
+<span>50%</span>
+<span>25%</span>
+<span>0%</span>
+</div>
+<div class="flex-1 relative border-l border-b border-white/10 h-36">
+<div class="absolute inset-0 flex flex-col justify-between py-0 pointer-events-none">
+<div class="border-t border-white/[0.05] w-full"></div>
+<div class="border-t border-white/[0.05] w-full"></div>
+<div class="border-t border-white/[0.05] w-full"></div>
+<div class="border-t border-white/[0.05] w-full"></div>
+</div>
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="gradient-tet" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#1D9E75" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#1D9E75" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,11 C30,11 60,89 100,89 L100,100 L0,100 Z" fill="url(#gradient-tet)"></path>
+<path d="M0,11 C30,11 60,89 100,89" fill="none" stroke="#1D9E75" stroke-linecap="round" stroke-width="2.5" vector-effect="non-scaling-stroke"></path>
+<circle cx="0" cy="11" fill="#1D9E75" r="2.5"></circle>
+<circle cx="100" cy="89" fill="#1D9E75" r="2.5"></circle>
+</svg>
+<div class="absolute -bottom-6 w-full flex justify-between text-[8px] font-bold text-white/40">
+<span>S1</span>
+<span>S2</span>
+<span>S3</span>
+<span>S4</span>
+<span>S5</span>
+<span>S6</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Performance Progression -->
+<div class="bg-surface-container-high rounded-xl p-5 relative overflow-hidden">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h2 class="text-on-surface font-lexend font-bold text-sm tracking-tight">1RM + MCV - PROGRESSION</h2>
+<p class="text-on-surface-variant text-[10px] mt-1 uppercase tracking-widest">Power &amp; Velocity</p>
+</div>
+<div class="flex gap-2">
+<div class="w-2 h-2 rounded-full bg-[#378ADD]"></div>
+<div class="w-2 h-2 rounded-full border border-dashed border-[#c084fc]"></div>
+</div>
+</div>
+<div class="h-44 w-full relative mt-4 flex">
+<div class="flex flex-col justify-between text-[8px] font-bold text-[#378ADD]/70 h-[144px] pr-2 text-right w-8">
+<span>120</span>
+<span>90</span>
+<span>60</span>
+<span>30</span>
+<span>0</span>
+</div>
+<div class="flex-1 relative border-l border-r border-b border-white/10 h-36">
+<div class="absolute inset-0 flex flex-col justify-between py-0 pointer-events-none">
+<div class="border-t border-white/[0.05] w-full"></div>
+<div class="border-t border-white/[0.05] w-full"></div>
+<div class="border-t border-white/[0.05] w-full"></div>
+<div class="border-t border-white/[0.05] w-full"></div>
+</div>
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,80 C25,75 50,40 75,30 T100,15" fill="none" stroke="#378ADD" stroke-linecap="round" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+<circle cx="100" cy="15" fill="#378ADD" r="2.5"></circle>
+<path d="M0,85 C25,80 50,75 75,50 T100,32" fill="none" stroke="#c084fc" stroke-dasharray="4,2" stroke-linecap="round" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+<circle cx="100" cy="32" fill="#c084fc" r="2.5"></circle>
+</svg>
+<div class="absolute -bottom-6 w-full flex justify-between text-[8px] font-bold text-white/40 px-1">
+<span>S1</span>
+<span>S2</span>
+<span>S3</span>
+<span>S4</span>
+<span>S5</span>
+</div>
+</div>
+<div class="flex flex-col justify-between text-[8px] font-bold text-[#c084fc]/70 h-[144px] pl-2 w-8">
+<span>1.2</span>
+<span>0.9</span>
+<span>0.6</span>
+<span>0.3</span>
+<span>0.0</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section>
+<button class="w-full bg-[#378ADD] text-white py-5 rounded-xl font-lexend font-extrabold text-lg flex items-center justify-center gap-3 active:scale-95 transition-transform shadow-[0_10px_30px_-10px_rgba(55,138,221,0.4)]">
+                NOUVELLE SESSION
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</section>
+<!-- Key Indicators (Updated Analytical Proposals) -->
+<section class="space-y-4">
+<h3 class="text-on-surface-variant text-[10px] font-bold tracking-[0.2em] uppercase px-1">Statut de Performance</h3>
+<div class="grid grid-cols-2 gap-4">
+<!-- 1. Learning Phase Card -->
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between relative overflow-hidden border border-white/5">
+<div class="flex justify-between items-start">
+<div class="relative w-12 h-12">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-[#1D9E75]/10" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-[#1D9E75]" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100" stroke-dashoffset="89" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-[10px] font-bold text-[#1D9E75]">11%</span>
+</div>
+</div>
+<span class="bg-[#1D9E75]/20 text-[#4ade80] text-[8px] font-extrabold px-2 py-1 rounded-full uppercase tracking-tighter">Success</span>
+</div>
+<div class="mt-4">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Phase Apprentissage</p>
+<p class="text-on-surface font-lexend text-xs font-semibold">TET% stabilisé</p>
+</div>
+</div>
+<!-- 2. 1RM Progress Card -->
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between border border-white/5">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 bg-[#378ADD]/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[#378ADD]">trending_up</span>
+</div>
+<span class="bg-[#378ADD]/20 text-[#378ADD] text-[10px] font-extrabold px-2 py-1 rounded-lg">+20kg</span>
+</div>
+<div class="mt-4">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Progression 1RM</p>
+<p class="text-on-surface font-lexend text-xs font-semibold">Puissance accrue</p>
+</div>
+</div>
+<!-- 3. Hypertrophy Zone Card -->
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between border border-white/5 relative overflow-hidden">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 bg-[#c084fc]/10 rounded-xl flex items-center justify-center relative">
+<div class="absolute inset-0 bg-[#c084fc]/20 rounded-xl animate-pulse-fast"></div>
+<span class="material-symbols-outlined text-[#c084fc] relative z-10">speed</span>
+</div>
+<div class="bg-[#c084fc] h-2 w-2 rounded-full shadow-[0_0_8px_#c084fc]"></div>
+</div>
+<div class="mt-4">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Zone Hypertrophie</p>
+<p class="text-[#c084fc] font-lexend text-lg font-extrabold">0.82 <span class="text-[8px] text-on-surface-variant">m/s</span></p>
+</div>
+</div>
+<!-- 4. Fatigue Control Card -->
+<div class="bg-surface-container-low p-4 rounded-2xl flex flex-col justify-between border border-white/5">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 bg-[#ffb86f]/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[#ffb86f]">battery_charging_80</span>
+</div>
+<span class="text-[10px] font-bold text-[#ffb86f]">18% / 25%</span>
+</div>
+<div class="mt-4"><p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Fatigue Contrôlée</p>
+<div class="w-full bg-white/10 h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-[#ffb86f] h-full rounded-full shadow-[0_0_8px_rgba(255,184,111,0.4)]" style="width: 72%"></div>
+</div></div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Consistent with Design System -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#0f131e] border-t border-white/5 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-[#378ADD] bg-[#171b27] rounded-xl px-4 py-2 transition-all active:scale-90 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-lexend text-[10px] font-bold tracking-[0.15em] mt-0.5 uppercase">HOME</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-slate-300 hover:bg-[#262a36] transition-all rounded-xl px-4 py-2 active:scale-90 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[24px]">fitness_center</span>
+<span class="font-lexend text-[10px] font-bold tracking-[0.15em] mt-0.5 uppercase">SESSION</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-slate-300 hover:bg-[#262a36] transition-all rounded-xl px-4 py-2 active:scale-90 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[24px]">history</span>
+<span class="font-lexend text-[10px] font-bold tracking-[0.15em] mt-0.5 uppercase">HISTO</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-slate-300 hover:bg-[#262a36] transition-all rounded-xl px-4 py-2 active:scale-90 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-lexend text-[10px] font-bold tracking-[0.15em] mt-0.5 uppercase">PROFILE</span>
+</a>
+</nav>
+</body></html>

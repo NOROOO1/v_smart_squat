@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#ffb86f",
+                    "secondary-container": "#3c4a5e",
+                    "inverse-surface": "#dfe2f2",
+                    "tertiary-fixed": "#ffdcbd",
+                    "on-tertiary-fixed": "#2c1600",
+                    "inverse-primary": "#0060a8",
+                    "on-primary-fixed": "#001c38",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "on-tertiary-fixed-variant": "#693c00",
+                    "on-surface": "#dfe2f2",
+                    "surface-dim": "#0f131e",
+                    "on-secondary": "#233144",
+                    "surface-container-low": "#171b27",
+                    "primary": "#a1c9ff",
+                    "outline": "#8b919d",
+                    "surface-bright": "#353945",
+                    "surface-container-lowest": "#0a0e19",
+                    "error-container": "#93000a",
+                    "on-surface-variant": "#c0c7d3",
+                    "surface-container-high": "#262a36",
+                    "outline-variant": "#414751",
+                    "on-secondary-fixed": "#0e1c2e",
+                    "primary-fixed-dim": "#a1c9ff",
+                    "primary-container": "#4494e7",
+                    "error": "#ffb4ab",
+                    "background": "#0f131e",
+                    "on-tertiary": "#492900",
+                    "secondary-fixed": "#d5e3fc",
+                    "primary-fixed": "#d2e4ff",
+                    "on-background": "#dfe2f2",
+                    "surface": "#0f131e",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-primary": "#00325a",
+                    "surface-container-highest": "#313441",
+                    "on-tertiary-container": "#402300",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#2c303c",
+                    "secondary": "#b9c7e0",
+                    "on-secondary-container": "#abb9d1",
+                    "tertiary": "#ffb86f",
+                    "tertiary-container": "#cf7e11",
+                    "on-primary-fixed-variant": "#004880",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#313441",
+                    "surface-tint": "#a1c9ff",
+                    "on-primary-container": "#002b4f",
+                    "surface-container": "#1b1f2b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Lexend"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .skeleton-overlay {
+            stroke: #EF9F27;
+            stroke-width: 4;
+            stroke-linecap: round;
+            fill: none;
+            filter: drop-shadow(0 0 8px rgba(239, 159, 39, 0.6));
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen selection:bg-primary-container">
+<!-- Top App Bar -->
+<header class="bg-[#0f131e] fixed top-0 z-50 w-full flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:bg-[#262a36] transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex flex-col">
+<h1 class="font-headline font-bold tracking-tighter uppercase text-on-surface text-sm">Test 1RM en cours</h1>
+<p class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Série Unique · Max répétitions @ 80kg</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-purple-900/40 text-purple-300 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Hypertrophie</span>
+<div class="flex items-center gap-2 px-2 py-1 bg-surface-container-high rounded-lg">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="text-[10px] font-black font-headline text-on-surface">REC</span>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-32 px-4 space-y-6">
+<!-- Live Camera View Canvas -->
+<section class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-surface-container-lowest shadow-2xl">
+<img class="absolute inset-0 w-full h-full object-cover opacity-80" data-alt="High-fidelity sagittal view of a man performing a barbell squat with digital joint tracking markers" src="https://lh3.googleusercontent.com/aida/ADBb0uj1q-o41DO4cMewEAihJhtv6Fa0bL-qff2W5n6WdsgRLmksVEOgQQi0wAR-Uy-GQLPCRvLcD4EAb09wTuxc1H7jebc_wWQL8Vh25cIvEddRv2qBvDT9YKggHoFYiD3gg8mGZSl0_oLwB1xrfmt-hPV-Vn1s6HgKKM4u8w--_vNL7jqBfAIdPEXYSK0bEOAz8vgsrKIfzrw4lVGDoCx9hIeITVzlSkEuqjS8p2Rbj5ljUlPMK3a7vv5q_Q"/>
+<!-- Skeleton Overlay (Simulation) -->
+<svg class="absolute inset-0 w-full h-full p-12 skeleton-overlay-container" viewbox="0 0 100 150">
+<!-- Hip -->
+<circle class="animate-pulse shadow-lg" cx="55" cy="100" fill="#EF9F27" r="3.5"></circle> <!-- Knee -->
+<!-- Ankle -->
+</svg>
+<!-- Top Right Metric: Velocity -->
+<div class="absolute top-4 right-4 flex flex-col items-end backdrop-blur-md bg-surface-container-lowest/40 p-3 rounded-xl">
+<span class="text-white font-headline font-black text-2xl tracking-tighter">0.82 m/s</span>
+<span class="text-primary font-headline text-[10px] font-black tracking-widest uppercase">MCV</span>
+</div>
+<!-- Bottom Left Metric: Score Q -->
+<div class="absolute bottom-4 left-4 flex flex-col backdrop-blur-md bg-surface-container-lowest/40 p-3 rounded-xl border-l-4 border-primary">
+<span class="text-white font-headline font-black text-5xl tracking-tighter leading-tight">7</span>
+<span class="text-primary font-headline text-[10px] font-black tracking-widest uppercase">REPS</span>
+</div>
+<!-- Warning Banner -->
+<div class="absolute bottom-4 right-4 left-24 animate-pulse">
+<div class="bg-error-container/90 backdrop-blur-md text-on-error-container p-3 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-lg">warning</span>
+<span class="font-headline font-bold text-xs uppercase tracking-tight">Valgus genou détecté</span>
+</div>
+</div>
+</section>
+<!-- Metrics Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Valgus Metric -->
+<div class="bg-surface-container-high p-4 rounded-xl flex flex-col justify-between border-b-2 border-error">
+<p class="font-label text-[10px] text-on-surface-variant font-bold tracking-[0.1em] uppercase">VALGUS</p>
+<div class="flex items-baseline gap-1">
+<span class="text-error font-headline font-black text-3xl">+3°</span>
+<span class="material-symbols-outlined text-error text-sm" style="font-variation-settings: 'FILL' 1;">arrow_downward</span>
+</div>
+</div>
+<!-- VL% Card -->
+<div class="bg-surface-container-high p-4 rounded-xl flex flex-col justify-between overflow-hidden relative">
+<div class="absolute bottom-0 left-0 h-1 bg-tertiary-fixed-dim" style="width: 14%"></div>
+<p class="font-label text-[10px] text-on-surface-variant font-bold tracking-[0.1em] uppercase">PERTE VL</p>
+<div class="flex items-baseline gap-1">
+<span class="text-tertiary-fixed-dim font-headline font-black text-3xl">14%</span>
+</div>
+</div>
+<!-- Depth -->
+<div class="bg-surface-container-high p-4 rounded-xl flex flex-col justify-between">
+<p class="font-label text-[10px] text-on-surface-variant font-bold tracking-[0.1em] uppercase">PROFONDEUR</p>
+<div class="flex items-baseline gap-1 text-green-400">
+<span class="font-headline font-black text-3xl">OK</span>
+</div>
+</div>
+<!-- Symmetry -->
+<div class="bg-surface-container-high p-4 rounded-xl flex flex-col justify-between">
+<p class="font-label text-[10px] text-on-surface-variant font-bold tracking-[0.1em] uppercase">SYMÉTRIE</p>
+<div class="flex items-baseline gap-1">
+<span class="text-on-surface font-headline font-black text-3xl">98%</span>
+</div>
+</div>
+</section>
+<!-- Action Button -->
+<section class="pt-4">
+<button class="w-full py-5 border-2 border-tertiary-container rounded-xl text-tertiary-container font-headline font-extrabold uppercase tracking-widest hover:bg-tertiary-container/10 transition-all active:scale-95">
+                Arrêter la session
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full bg-[#171b27] flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:text-white transition-all active:scale-90 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-lexend text-[10px] font-semibold tracking-[0.1em] uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#262a36] text-[#378ADD] rounded-xl px-4 py-2 active:scale-90 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+<span class="font-lexend text-[10px] font-semibold tracking-[0.1em] uppercase mt-1">Session</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:text-white transition-all active:scale-90 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-lexend text-[10px] font-semibold tracking-[0.1em] uppercase mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:text-white transition-all active:scale-90 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-lexend text-[10px] font-semibold tracking-[0.1em] uppercase mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
